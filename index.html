@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Как работает ИИ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bgNet"></canvas>
+<div id="cursorGlow"></div>
+
+<div id="lock" class="lock">
+  <div class="lock-box">
+    <div class="lock-icon">🔐</div>
+    <h1>Секретный вход</h1>
+    <p>Введи пароль, чтобы открыть сайт</p>
+    <input id="lockInput" type="password" placeholder="Пароль..." autocomplete="off">
+    <button id="lockBtn">Открыть</button>
+    <div id="lockErr" class="lock-err"></div>
+  </div>
+</div>
+
+<div id="site" class="hidden">
+<header>
+  <div class="hero">
+    <h1 class="glow-title"><span id="typed"></span><span class="cursor">|</span></h1>
+    <p class="hero-sub">Интерактивный курс: пощупай нейросети руками 👇</p>
+    <div class="scroll-hint">▼<br>листай вниз</div>
+  </div>
+</header>
+
+<main>
+<section class="card" id="s1">
+  <h2>1. Что вообще такое ИИ?</h2>
+  <p>Искусственный интеллект — это программа, которая не «знает ответы наизусть», а <b>учится на примерах</b>. Ты показываешь ей тысячи картинок кошек — и она сама выводит правила, по которым отличает кошку от собаки. Как ты в детстве: тебе не объясняли формулу кота, ты просто много раз видел котов.</p>
+  <p>Главный секрет: внутри любой нейросети — миллионы простых чисел, называемых <b>весами</b>. Обучение — это медленное подкручивание этих чисел, чтобы ответы становились точнее.</p>
+  <div class="fun-fact">💡 Нажми на карточки ниже — они перевернутся!</div>
+  <div class="flip-row">
+    <div class="flip"><div class="flip-inner"><div class="flip-front">🧠<br>Мозг</div><div class="flip-back">Нейрон в мозге общается с ~10 000 соседей. Нейрон в сети — с сотнями.</div></div></div>
+    <div class="flip"><div class="flip-inner"><div class="flip-front">📊<br>Данные</div><div class="flip-back">Чтобы обучить хорошую сеть, нужны миллионы примеров. Чем больше — тем умнее.</div></div></div>
+    <div class="flip"><div class="flip-inner"><div class="flip-front">⚡<br>Скорость</div><div class="flip-back">Ты думаешь ~100 раз в секунду. Нейросеть — миллиарды. Зато у тебя есть кот.</div></div></div>
+  </div>
+</section>
+
+<section class="card" id="s2">
+  <h2>2. Нейропаутина</h2>
+  <p>Нейросеть — это паутина из узлов. Каждый узел получает сигналы, суммирует их и, если сигнал достаточно сильный, передаёт дальше. Кликни на узлы в демке и посмотри, как по паутине бегут импульсы!</p>
+  <canvas id="netCanvas" width="600" height="340"></canvas>
+  <div class="hint">👆 Кликай по узлам — сигнал побежит по связям</div>
+</section>
+
+<section class="card" id="s3">
+  <h2>3. Один нейрон: покрути ползунки</h2>
+  <p>Вот он, строительный блок всего ИИ. Нейрон берёт два входа (x₁ и x₂), умножает их на веса (w₁, w₂), прибавляет смещение b — и решает: «горит» или «не горит». Покрути ползунки и смотри, как меняется граница решения!</p>
+  <div class="neuron-row">
+    <div class="sliders">
+      <label>x₁ <input type="range" id="w1" min="-100" max="100" value="60"></label>
+      <label>w₂ <input type="range" id="w2" min="-100" max="100" value="60"></label>
+      <label>b&nbsp;&nbsp; <input type="range" id="w3" min="-100" max="100" value="-30"></label>
+      <div id="neuronOut" class="neuron-out">Выход: —</div>
+    </div>
+    <canvas id="neuronCanvas" width="300" height="300"></canvas>
+  </div>
+</section>
+
+<section class="card" id="s4">
+  <h2>4. Слои: почему «глубокие» сети?</h2>
+  <p>Один нейрон умён как тумблер. Но если сложить их в слои — первый слой видит линии, второй собирает линии в фигуры, третий — фигуры в лица и коты. Чем больше слоёв, тем «глубже» сеть (поэтому слово <b>deep learning</b>).</p>
+  <div class="layers-demo">
+    <div class="layer">Вход 🖼️<span>пиксели</span></div>
+    <div class="layer-arrow">→</div>
+    <div class="layer">Слой 1<span>линии и углы</span></div>
+    <div class="layer-arrow">→</div>
+    <div class="layer">Слой 2<span>глаза, уши</span></div>
+    <div class="layer-arrow">→</div>
+    <div class="layer">Слой 3<span>«это кот!» 🐱</span></div>
+  </div>
+</section>
+
+<section class="card" id="s5">
+  <h2>5. Обучение: спуск с горы</h2>
+  <p>Обучить сеть = найти минимум «долины ошибок». Сеть бросает шарик на склон и двигает его туда, где ошибка меньше. Это называется <b>градиентный спуск</b>. Жми кнопку и смотри, как шарик учится!</p>
+  <canvas id="gdCanvas" width="600" height="300"></canvas>
+  <button id="gdBtn" class="btn">▶ Запустить спуск</button>
+</section>
+
+<section class="card" id="s6">
+  <h2>6. Перцептрон: обучи его сам!</h2>
+  <p>Ты сейчас побудешь учителем. Кликай по полю: <b>левая кнопка</b> — синяя точка, <b>правая</b> — оранжевая (на телефоне — кнопки внизу). Перцептрон будет учиться проводить границу между ними — и ты увидишь, как она «плавится» в правильное положение.</p>
+  <canvas id="pctCanvas" width="560" height="320"></canvas>
+  <div class="btn-row">
+    <button class="btn small" id="pctBlue">🔵 Синяя точка</button>
+    <button class="btn small" id="pctOrange">🟠 Оранжевая точка</button>
+    <button class="btn small ghost" id="pctTrain">🎓 Обучить</button>
+    <button class="btn small ghost" id="pctClear">🗑 Очистить</button>
+  </div>
+</section>
+
+<section class="card" id="s7">
+  <h2>7. Мини-ИИ: поговори с ним</h2>
+  <p>Это крошечный «ИИ» из правил — он узнаёт слова-ключи и отвечает. Настоящие сети работают так же, только правил у них миллиарды. Спроси его что-нибудь!</p>
+  <div id="chat"></div>
+  <div class="chat-row">
+    <input id="chatIn" type="text" placeholder="Напиши сообщение...">
+    <button id="chatBtn" class="btn">➤</button>
+  </div>
+</section>
+
+<section class="card" id="s8">
+  <h2>8. Финальный тест</h2>
+  <p>12 вопросов по всему курсу. Прогресс сверху, результат — в конце. Наберёшь 10+ — заслужишь конфетти! 🎉</p>
+  <div id="quizBox">
+    <div id="quizProgress"><div id="quizBar"></div></div>
+    <div id="quizQ"></div>
+    <div id="quizOpts"></div>
+    <div id="quizResult" class="hidden"></div>
+  </div>
+</section>
+
+<footer>Сделано с 💜 — теперь ты знаешь, как думают машины</footer>
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
